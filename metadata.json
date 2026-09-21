@@ -1,0 +1,6 @@
+{
+  "name": "ERP",
+  "description": "Centralized role-based commercial ERP platform engineered for high-density desktop workflows and fast mobile actions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    /* Light Theme Tokens */
+    --edu-bg: #f8fafc;
+    --edu-surface: #ffffff;
+    --edu-surface-muted: #f1f5f9;
+    --edu-border: #e2e8f0;
+    --edu-border-subtle: #f1f5f9;
+    --edu-text-primary: #0f172a;
+    --edu-text-secondary: #475569;
+    --edu-text-muted: #64748b;
+    --edu-primary: #1e40af;
+    --edu-primary-hover: #1d4ed8;
+    --edu-primary-light: #eff6ff;
+    --edu-indigo: #4338ca;
+    --edu-cyan: #0284c7;
+    --edu-green: #059669;
+    --edu-amber: #d97706;
+    --edu-red: #dc2626;
+  }
+
+  .dark {
+    /* Dark Theme Tokens */
+    --edu-bg: #0b1120;
+    --edu-surface: #0f172a;
+    --edu-surface-muted: #1e293b;
+    --edu-border: #1e293b;
+    --edu-border-subtle: #334155;
+    --edu-text-primary: #f8fafc;
+    --edu-text-secondary: #cbd5e1;
+    --edu-text-muted: #94a3b8;
+    --edu-primary: #3b82f6;
+    --edu-primary-hover: #60a5fa;
+    --edu-primary-light: #1e293b;
+    --edu-indigo: #6366f1;
+    --edu-cyan: #38bdf8;
+    --edu-green: #10b981;
+    --edu-amber: #f59e0b;
+    --edu-red: #ef4444;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    letter-spacing: -0.011em;
+    background-color: var(--edu-bg);
+    color: var(--edu-text-primary);
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+}
+
+/* Educational Pattern Background for Hero areas */
+.bg-edu-grid {
+  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+}
+
+.dark .bg-edu-grid {
+  background-image: radial-gradient(rgba(100, 116, 139, 0.22) 1px, transparent 1px);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom subtle scrollbar for enterprise tables and sidebars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.6);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.45);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.7);
+}
+
