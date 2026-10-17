@@ -413,6 +413,8 @@ export const VIEW_PERMISSIONS: Record<string, Permission> = {
   settings: 'settings.view',
   audit_logs: 'audit.view',
   auth_demo: 'dashboard.view',
+  hr: 'staff.view',
+  payroll: 'finance.view',
 };
 
 /**
@@ -506,6 +508,7 @@ export function canAccessView(role: string, viewId: string): boolean {
     const financeAllowedViews = [
       'dashboard',
       'fees',
+      'payroll',
       'reports',
       'communication',
       'auth_demo',
@@ -537,6 +540,7 @@ export function canAccessView(role: string, viewId: string): boolean {
     const staffAllowedViews = [
       'dashboard',
       'attendance',
+      'hr',
       'inventory',
       'communication',
       'auth_demo',

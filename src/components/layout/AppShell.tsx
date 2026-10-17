@@ -29,6 +29,8 @@ import { ReportsModule } from '../modules/ReportsModule';
 import { SettingsModule } from '../modules/SettingsModule';
 import { AuditLogsModule } from '../modules/AuditLogsModule';
 import { AuthDemo } from '../modules/AuthDemo';
+import { HRModule } from '../modules/HRModule';
+import { PayrollModule } from '../modules/PayrollModule';
 
 export const AppShell: React.FC = () => {
   const { activeView, currentRole } = useAuth();
@@ -74,6 +76,10 @@ export const AppShell: React.FC = () => {
         return <SettingsModule />;
       case 'audit_logs':
         return <AuditLogsModule />;
+      case 'hr':
+        return <HRModule />;
+      case 'payroll':
+        return <PayrollModule />;
       case 'auth_demo':
         return <AuthDemo />;
       default:

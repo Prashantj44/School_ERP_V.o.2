@@ -18,6 +18,7 @@ import {
   NotificationItem,
   AuditLogItem,
   UserProfile,
+  LateFeeRule,
 } from '../types';
 
 export const DEMO_USERS: Record<string, UserProfile> = {
@@ -605,4 +606,268 @@ export const INITIAL_AUDIT_LOGS: AuditLogItem[] = [
   { id: 'log-02', userName: 'Devika Krishnan', userRole: 'Finance', action: 'Generated Batch Invoices', module: 'Fees & Treasury', ipAddress: '192.168.10.62', timestamp: '2026-09-19 08:10 AM', status: 'success', details: 'Generated 452 invoices for Term 2 tuition across secondary grades.' },
   { id: 'log-03', userName: 'Prof. Rajesh Nair', userRole: 'Teacher', action: 'Submitted Unit Test Marks', module: 'Examinations', ipAddress: '192.168.14.12', timestamp: '2026-09-18 04:30 PM', status: 'success', details: 'Entered marks for Class 10-A Physics Cycle Test 2.' },
   { id: 'log-04', userName: 'Gurpreet Singh', userRole: 'Transport', action: 'Updated Vehicle GPS Geofence', module: 'Transport Fleet', ipAddress: '192.168.10.99', timestamp: '2026-09-18 02:15 PM', status: 'success', details: 'Adjusted geofence perimeter for Route 4 stop #7.' },
+];
+
+// ==========================================
+// 1. HR & EMPLOYEE MASTER MOCK DATA
+// ==========================================
+export const INITIAL_EMPLOYEES = [
+  {
+    id: 'emp-01',
+    employeeId: 'EMP-2022-0014',
+    firstName: 'Rajesh',
+    lastName: 'Nair',
+    fullName: 'Prof. Rajesh Nair',
+    email: 'rajesh.nair@erp.internal',
+    phone: '+91 98450 11234',
+    gender: 'Male',
+    department: 'Science & Mathematics',
+    designation: 'Senior Faculty - Physics',
+    employmentType: 'Full-Time',
+    joiningDate: '2022-06-01',
+    status: 'active',
+    qualification: 'M.Sc. Physics (Gold Medalist), B.Ed',
+    experienceYears: 12,
+    basicSalary: 65000,
+    bankDetails: { accountNumber: '918273645012', bankName: 'HDFC Bank', ifscCode: 'HDFC0001042' },
+    leaveBalances: { casual: 6, sick: 8, earned: 14 },
+    avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
+  },
+  {
+    id: 'emp-02',
+    employeeId: 'EMP-2020-0003',
+    firstName: 'Eleanor',
+    lastName: 'Vance',
+    fullName: 'Dr. Eleanor Vance',
+    email: 'eleanor.vance@erp.internal',
+    phone: '+91 98860 99812',
+    gender: 'Female',
+    department: 'Academics & Operations',
+    designation: 'Principal & Executive Director',
+    employmentType: 'Full-Time',
+    joiningDate: '2020-04-15',
+    status: 'active',
+    qualification: 'Ph.D. Educational Leadership, M.Ed',
+    experienceYears: 20,
+    basicSalary: 120000,
+    bankDetails: { accountNumber: '881923019234', bankName: 'State Bank of India', ifscCode: 'SBIN0004018' },
+    leaveBalances: { casual: 8, sick: 10, earned: 22 },
+    avatarUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80',
+  },
+  {
+    id: 'emp-03',
+    employeeId: 'EMP-2023-0045',
+    firstName: 'Marcus',
+    lastName: 'Chen',
+    fullName: 'Marcus Chen',
+    email: 'marcus.chen@erp.internal',
+    phone: '+91 97410 44512',
+    gender: 'Male',
+    department: 'Campus Support',
+    designation: 'Facilities Coordinator',
+    employmentType: 'Contract',
+    joiningDate: '2023-01-10',
+    status: 'active',
+    qualification: 'B.Tech Facilities & Infrastructure',
+    experienceYears: 6,
+    basicSalary: 42000,
+    bankDetails: { accountNumber: '109283746501', bankName: 'ICICI Bank', ifscCode: 'ICIC0000104' },
+    leaveBalances: { casual: 4, sick: 5, earned: 8 },
+    avatarUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80',
+  },
+  {
+    id: 'emp-04',
+    employeeId: 'EMP-2021-0028',
+    firstName: 'Devika',
+    lastName: 'Krishnan',
+    fullName: 'Devika Krishnan',
+    email: 'devika.krishnan@erp.internal',
+    phone: '+91 98200 33819',
+    gender: 'Female',
+    department: 'Accounts & Treasury',
+    designation: 'Chief Bursar & Accounts Officer',
+    employmentType: 'Full-Time',
+    joiningDate: '2021-08-01',
+    status: 'active',
+    qualification: 'Chartered Accountant (ICAI), M.Com',
+    experienceYears: 14,
+    basicSalary: 85000,
+    bankDetails: { accountNumber: '556102938475', bankName: 'Axis Bank', ifscCode: 'UTIB0000452' },
+    leaveBalances: { casual: 5, sick: 6, earned: 12 },
+    avatarUrl: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80',
+  },
+  {
+    id: 'emp-05',
+    employeeId: 'EMP-2022-0051',
+    firstName: 'Sarah',
+    lastName: 'Jenkins',
+    fullName: 'Sarah Jenkins',
+    email: 'sarah.jenkins@erp.internal',
+    phone: '+91 99014 88721',
+    gender: 'Female',
+    department: 'Library Resource Center',
+    designation: 'Head Librarian',
+    employmentType: 'Full-Time',
+    joiningDate: '2022-09-15',
+    status: 'active',
+    qualification: 'M.Lib.Sc, UGC-NET Certified',
+    experienceYears: 8,
+    basicSalary: 48000,
+    bankDetails: { accountNumber: '448192039481', bankName: 'Kotak Mahindra Bank', ifscCode: 'KKBK0000412' },
+    leaveBalances: { casual: 7, sick: 9, earned: 15 },
+    avatarUrl: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80',
+  },
+  {
+    id: 'emp-06',
+    employeeId: 'EMP-2023-0082',
+    firstName: 'Gurpreet',
+    lastName: 'Singh',
+    fullName: 'Gurpreet Singh',
+    email: 'transport@test.com',
+    phone: '+91 98440 77123',
+    gender: 'Male',
+    department: 'Transport Department',
+    designation: 'Fleet Logistics Manager',
+    employmentType: 'Full-Time',
+    joiningDate: '2023-03-01',
+    status: 'active',
+    qualification: 'Automotive Logistics Diploma',
+    experienceYears: 10,
+    basicSalary: 45000,
+    bankDetails: { accountNumber: '772910394851', bankName: 'Punjab National Bank', ifscCode: 'PUNB0001923' },
+    leaveBalances: { casual: 6, sick: 7, earned: 10 },
+    avatarUrl: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80',
+  },
+];
+
+// ==========================================
+// 2. LEAVE APPLICATIONS MOCK DATA
+// ==========================================
+export const INITIAL_LEAVES = [
+  {
+    id: 'lv-01',
+    employeeId: 'emp-01',
+    employeeName: 'Prof. Rajesh Nair',
+    department: 'Science & Mathematics',
+    leaveType: 'Casual',
+    startDate: '2026-10-22',
+    endDate: '2026-10-23',
+    daysCount: 2,
+    reason: 'Attending National Physics Teachers Conclave in New Delhi',
+    appliedDate: '2026-10-14',
+    status: 'approved',
+    approvedBy: 'Dr. Eleanor Vance',
+  },
+  {
+    id: 'lv-02',
+    employeeId: 'emp-03',
+    employeeName: 'Marcus Chen',
+    department: 'Campus Support',
+    leaveType: 'Sick',
+    startDate: '2026-10-18',
+    endDate: '2026-10-19',
+    daysCount: 2,
+    reason: 'Severe viral fever and medical observation',
+    appliedDate: '2026-10-16',
+    status: 'pending',
+  },
+  {
+    id: 'lv-03',
+    employeeId: 'emp-05',
+    employeeName: 'Sarah Jenkins',
+    department: 'Library Resource Center',
+    leaveType: 'Earned',
+    startDate: '2026-11-04',
+    endDate: '2026-11-08',
+    daysCount: 5,
+    reason: 'Family wedding out of state',
+    appliedDate: '2026-10-10',
+    status: 'pending',
+  },
+];
+
+// ==========================================
+// 3. STAFF ATTENDANCE MOCK DATA
+// ==========================================
+export const INITIAL_STAFF_ATTENDANCE = [
+  { id: 'sa-01', employeeId: 'emp-01', employeeName: 'Prof. Rajesh Nair', department: 'Science & Mathematics', date: '2026-10-17', checkInTime: '07:45 AM', checkOutTime: '04:15 PM', status: 'present' },
+  { id: 'sa-02', employeeId: 'emp-02', employeeName: 'Dr. Eleanor Vance', department: 'Academics & Operations', date: '2026-10-17', checkInTime: '07:30 AM', checkOutTime: '05:30 PM', status: 'present' },
+  { id: 'sa-03', employeeId: 'emp-03', employeeName: 'Marcus Chen', department: 'Campus Support', date: '2026-10-17', checkInTime: '07:55 AM', checkOutTime: '04:30 PM', status: 'present' },
+  { id: 'sa-04', employeeId: 'emp-04', employeeName: 'Devika Krishnan', department: 'Accounts & Treasury', date: '2026-10-17', checkInTime: '08:05 AM', checkOutTime: '04:45 PM', status: 'present' },
+  { id: 'sa-05', employeeId: 'emp-05', employeeName: 'Sarah Jenkins', department: 'Library Resource Center', date: '2026-10-17', checkInTime: '08:10 AM', checkOutTime: '04:00 PM', status: 'present' },
+  { id: 'sa-06', employeeId: 'emp-06', employeeName: 'Gurpreet Singh', department: 'Transport Department', date: '2026-10-17', checkInTime: '06:40 AM', checkOutTime: '04:50 PM', status: 'present' },
+];
+
+// ==========================================
+// 4. PAYROLL & SALARY STRUCTURES MOCK DATA
+// ==========================================
+export const INITIAL_SALARY_STRUCTURES = [
+  { id: 'sal-str-01', name: 'Executive Leadership (Principal/Dean)', designation: 'Principal', basicPay: 120000, hra: 36000, transportAllowance: 12000, specialAllowance: 15000, providentFund: 14400, professionalTax: 200, tdsTax: 18000, grossPay: 183000, netPay: 150400 },
+  { id: 'sal-str-02', name: 'Senior Academic Faculty', designation: 'Senior Faculty', basicPay: 65000, hra: 19500, transportAllowance: 6000, specialAllowance: 8000, providentFund: 7800, professionalTax: 200, tdsTax: 5500, grossPay: 98500, netPay: 85000 },
+  { id: 'sal-str-03', name: 'Administrative & Finance Officers', designation: 'Accounts Officer', basicPay: 55000, hra: 16500, transportAllowance: 5000, specialAllowance: 6000, providentFund: 6600, professionalTax: 200, tdsTax: 4200, grossPay: 82500, netPay: 71500 },
+  { id: 'sal-str-04', name: 'Support & Facilities Staff', designation: 'Coordinator / Support', basicPay: 35000, hra: 10500, transportAllowance: 3500, specialAllowance: 4000, providentFund: 4200, professionalTax: 200, tdsTax: 1200, grossPay: 53000, netPay: 47400 },
+];
+
+export const INITIAL_PAYSLIPS = [
+  { id: 'ps-01', payslipNumber: 'PAY-2026-09-001', employeeId: 'emp-01', employeeName: 'Prof. Rajesh Nair', department: 'Science & Mathematics', designation: 'Senior Faculty - Physics', month: 'September 2026', workingDays: 30, presentDays: 30, unpaidLeaveDays: 0, basicPay: 65000, hra: 19500, allowances: 14000, grossEarnings: 98500, pfDeduction: 7800, taxDeduction: 5500, unpaidLeaveDeduction: 0, totalDeductions: 13500, netPayable: 85000, paymentStatus: 'transferred', transferDate: '2026-10-01', transferRef: 'NEFT-HDFC-991823' },
+  { id: 'ps-02', payslipNumber: 'PAY-2026-09-002', employeeId: 'emp-02', employeeName: 'Dr. Eleanor Vance', department: 'Academics & Operations', designation: 'Principal & Executive Director', month: 'September 2026', workingDays: 30, presentDays: 30, unpaidLeaveDays: 0, basicPay: 120000, hra: 36000, allowances: 27000, grossEarnings: 183000, pfDeduction: 14400, taxDeduction: 18200, unpaidLeaveDeduction: 0, totalDeductions: 32600, netPayable: 150400, paymentStatus: 'transferred', transferDate: '2026-10-01', transferRef: 'NEFT-SBI-441209' },
+  { id: 'ps-03', payslipNumber: 'PAY-2026-09-003', employeeId: 'emp-04', employeeName: 'Devika Krishnan', department: 'Accounts & Treasury', designation: 'Chief Bursar & Accounts Officer', month: 'September 2026', workingDays: 30, presentDays: 29, unpaidLeaveDays: 1, basicPay: 85000, hra: 25500, allowances: 16000, grossEarnings: 126500, pfDeduction: 10200, taxDeduction: 11000, unpaidLeaveDeduction: 4216, totalDeductions: 25416, netPayable: 101084, paymentStatus: 'transferred', transferDate: '2026-10-01', transferRef: 'NEFT-AXIS-881920' },
+];
+
+// ==========================================
+// 5. FEE CONCESSION & LATE FEE RULES
+// ==========================================
+export const INITIAL_CONCESSION_RULES = [
+  { id: 'cnc-01', name: 'Sibling Enrolment Concession', type: 'sibling_discount', discountType: 'percentage', discountValue: 10, applicableClass: 'All', eligibilityCriteria: 'Second and subsequent child enrolled concurrently', status: 'active' },
+  { id: 'cnc-02', name: 'Staff Dependent Educational Concession', type: 'staff_child', discountType: 'percentage', discountValue: 50, applicableClass: 'All', eligibilityCriteria: 'Wards of permanent full-time faculty and administrative staff', status: 'active' },
+  { id: 'cnc-03', name: 'Presidential Merit Scholarship', type: 'merit_scholarship', discountType: 'fixed_amount', discountValue: 15000, applicableClass: 'Class 10, Class 11, Class 12', eligibilityCriteria: 'Aggregate score >= 95% in previous board examination', status: 'active' },
+  { id: 'cnc-04', name: 'EWS Hardship Concession Waiver', type: 'hardship_waiver', discountType: 'percentage', discountValue: 100, applicableClass: 'All', eligibilityCriteria: 'Verified income certificate <= $2,50,000 per annum', status: 'active' },
+];
+
+export const INITIAL_LATE_FEE_RULE: LateFeeRule = {
+  graceDays: 10,
+  feeType: 'flat',
+  amount: 500,
+  isEnabled: true,
+};
+
+// ==========================================
+// 6. MULTI-CHANNEL EXTERNAL DISPATCH LOGS
+// ==========================================
+export const INITIAL_DISPATCH_LOGS = [
+  { id: 'dsp-01', channel: 'sms', recipientName: 'Suresh Sharma', recipientTarget: '+91 98801 44219', templateName: 'Daily Absence Alert', subjectOrSnippet: 'Dear Parent, Rahul Sharma was marked Absent for Period 1 today.', status: 'delivered', timestamp: '2026-10-17 08:35 AM' },
+  { id: 'dsp-02', channel: 'whatsapp', recipientName: 'Sunita Sharma', recipientTarget: '+91 98801 44219', templateName: 'Fee Payment Verified', subjectOrSnippet: 'Central ERP: Received $48,500 for INV-2026-0891. Receipt RCP-2026-4819 generated.', status: 'delivered', timestamp: '2026-10-17 09:12 AM' },
+  { id: 'dsp-03', channel: 'email', recipientName: 'All Faculty & Parents', recipientTarget: 'broadcast-parents@erp.internal', templateName: 'Term 1 Exam Schedule Release', subjectOrSnippet: 'Official Term 1 Summative Assessment Timetable and Guidelines released.', status: 'sent', timestamp: '2026-10-16 02:00 PM' },
+  { id: 'dsp-04', channel: 'sms', recipientName: 'Radha Nambiar', recipientTarget: '+91 99001 88321', templateName: 'Admissions Interview Invite', subjectOrSnippet: 'Application APP-2026-1052: Entrance interview scheduled for Friday at 10:30 AM.', status: 'delivered', timestamp: '2026-10-15 11:20 AM' },
+];
+
+// ==========================================
+// 7. SYLLABUS & LESSON PLANNING MOCK DATA
+// ==========================================
+export const INITIAL_SYLLABUS = [
+  { id: 'syl-01', subjectCode: 'PHY-101', className: 'Class 10', unitNumber: 1, unitName: 'Mechanics & Dynamics', topicName: 'Kinematics in One and Two Dimensions', estimatedHours: 8, status: 'completed', teacherNotes: 'Covered projectile motion and vectors with lab demos', completedDate: '2026-09-12' },
+  { id: 'syl-02', subjectCode: 'PHY-101', className: 'Class 10', unitNumber: 1, unitName: 'Mechanics & Dynamics', topicName: "Newton's Laws of Motion & Friction", estimatedHours: 10, status: 'completed', teacherNotes: 'Free-body diagrams mastered; tested in Unit Test 1', completedDate: '2026-09-28' },
+  { id: 'syl-03', subjectCode: 'PHY-101', className: 'Class 10', unitNumber: 2, unitName: 'Energy, Work & Power', topicName: 'Work-Energy Theorem & Conservative Forces', estimatedHours: 8, status: 'in_progress', teacherNotes: 'Currently conducting pendulum energy conservation experiments' },
+  { id: 'syl-04', subjectCode: 'PHY-101', className: 'Class 10', unitNumber: 3, unitName: 'Wave Optics & Acoustics', topicName: 'Simple Harmonic Motion & Resonance', estimatedHours: 12, status: 'not_started' },
+  { id: 'syl-05', subjectCode: 'MTH-101', className: 'Class 10', unitNumber: 1, unitName: 'Polynomials & Quadratics', topicName: 'Roots and Factorization of Quadratic Equations', estimatedHours: 8, status: 'completed', completedDate: '2026-09-15' },
+  { id: 'syl-06', subjectCode: 'MTH-101', className: 'Class 10', unitNumber: 2, unitName: 'Trigonometry & Calculus Basics', topicName: 'Trigonometric Identities and Applications', estimatedHours: 12, status: 'in_progress' },
+];
+
+// ==========================================
+// 8. CERTIFICATES & ID CARDS MOCK DATA
+// ==========================================
+export const INITIAL_CERTIFICATES = [
+  { id: 'cert-01', certificateNumber: 'BON-2026-0192', type: 'bonafide', recipientId: 'stu-001', recipientName: 'Rahul Sharma', issueDate: '2026-10-04', details: { className: 'Class 10-A', academicYear: '2025-2026', purpose: 'Passport Renewal' }, status: 'issued' },
+  { id: 'cert-02', certificateNumber: 'ID-STU-2026-0104', type: 'student_id', recipientId: 'stu-001', recipientName: 'Rahul Sharma', issueDate: '2025-06-01', details: { admissionNumber: 'ADM-2023-0104', bloodGroup: 'O+', validTill: '2026-05-31' }, status: 'issued' },
+  { id: 'cert-03', certificateNumber: 'ID-STF-2022-0014', type: 'staff_id', recipientId: 'emp-01', recipientName: 'Prof. Rajesh Nair', issueDate: '2022-06-01', details: { employeeId: 'EMP-2022-0014', bloodGroup: 'B+', department: 'Science & Mathematics' }, status: 'issued' },
+  { id: 'cert-04', certificateNumber: 'TC-2026-0038', type: 'transfer', recipientId: 'stu-009', recipientName: 'Vikramaditya Bose', issueDate: '2026-08-30', details: { previousClass: 'Class 9', reasonForLeaving: 'Parent Relocation to Singapore', conduct: 'Exemplary' }, status: 'issued' },
+];
+
+// ==========================================
+// 9. MULTI-CAMPUS (ORGANIZATION ADMIN) DATA
+// ==========================================
+export const INITIAL_CAMPUSES = [
+  { id: 'campus-main', code: 'MAIN-01', name: 'Central Campus - Main Wing', city: 'Bengaluru', state: 'Karnataka', studentCount: 710, staffCount: 68, activeClassesCount: 24, feeCollectionRate: 84.6, attendanceAvg: 95.2 },
+  { id: 'campus-north', code: 'NORTH-02', name: 'North Valley Campus', city: 'Bengaluru', state: 'Karnataka', studentCount: 480, staffCount: 44, activeClassesCount: 16, feeCollectionRate: 81.2, attendanceAvg: 94.1 },
+  { id: 'campus-west', code: 'WEST-03', name: 'Westlake International Branch', city: 'Mysuru', state: 'Karnataka', studentCount: 320, staffCount: 32, activeClassesCount: 12, feeCollectionRate: 89.0, attendanceAvg: 96.0 },
 ];

@@ -25,6 +25,8 @@ import {
   Sparkles,
   X,
   Lock,
+  Briefcase,
+  Banknote,
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -54,12 +56,14 @@ const ALL_NAV_ITEMS: NavItemConfig[] = [
   { id: 'exams', label: 'Exams & Gradebook', icon: Award, group: 'academic' },
 
   // Operations & Logistics
+  { id: 'hr', label: 'HR & Faculty', icon: Briefcase, group: 'operations' },
   { id: 'transport', label: 'Transport Fleet', icon: Bus, group: 'operations' },
   { id: 'library', label: 'Library Resource', icon: Library, group: 'operations' },
   { id: 'inventory', label: 'Stock & Inventory', icon: Package, group: 'operations' },
 
   // Finance & Treasury
   { id: 'fees', label: 'Fees & Treasury', icon: CreditCard, group: 'finance' },
+  { id: 'payroll', label: 'Staff Payroll', icon: Banknote, group: 'finance' },
 
   // Communication & Governance
   { id: 'communication', label: 'Notices & Broadcasts', icon: Megaphone, badge: 'New', group: 'governance' },

@@ -338,3 +338,183 @@ export interface SearchResultItem {
   targetView: string;
   param?: string;
 }
+
+// ==========================================
+// HR, LEAVE & EMPLOYEE MASTER INTERFACES
+// ==========================================
+export interface Employee {
+  id: string;
+  employeeId: string; // e.g. EMP-2023-0012
+  firstName: string;
+  lastName: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  gender: 'Male' | 'Female' | 'Other';
+  department: string;
+  designation: string;
+  employmentType: 'Full-Time' | 'Contract' | 'Probation' | 'Visiting';
+  joiningDate: string;
+  status: 'active' | 'on_leave' | 'resigned' | 'terminated' | 'retired';
+  qualification: string;
+  experienceYears: number;
+  basicSalary: number;
+  bankDetails: {
+    accountNumber: string;
+    bankName: string;
+    ifscCode: string;
+  };
+  leaveBalances: {
+    casual: number;
+    sick: number;
+    earned: number;
+  };
+  avatarUrl?: string;
+}
+
+export interface LeaveApplication {
+  id: string;
+  employeeId: string;
+  employeeName: string;
+  department: string;
+  leaveType: 'Casual' | 'Sick' | 'Earned' | 'Maternity' | 'Unpaid';
+  startDate: string;
+  endDate: string;
+  daysCount: number;
+  reason: string;
+  appliedDate: string;
+  status: 'pending' | 'approved' | 'rejected';
+  approvedBy?: string;
+  rejectionReason?: string;
+}
+
+export interface StaffAttendanceRecord {
+  id: string;
+  employeeId: string;
+  employeeName: string;
+  department: string;
+  date: string;
+  checkInTime?: string;
+  checkOutTime?: string;
+  status: 'present' | 'absent' | 'on_leave' | 'half_day';
+  remarks?: string;
+}
+
+// ==========================================
+// PAYROLL & SALARY STRUCTURE INTERFACES
+// ==========================================
+export interface SalaryStructure {
+  id: string;
+  name: string;
+  designation: string;
+  basicPay: number;
+  hra: number;
+  transportAllowance: number;
+  specialAllowance: number;
+  providentFund: number;
+  professionalTax: number;
+  tdsTax: number;
+  grossPay: number;
+  netPay: number;
+}
+
+export interface PayslipRecord {
+  id: string;
+  payslipNumber: string; // PAY-2026-10-004
+  employeeId: string;
+  employeeName: string;
+  department: string;
+  designation: string;
+  month: string; // e.g. "October 2026"
+  workingDays: number;
+  presentDays: number;
+  unpaidLeaveDays: number;
+  basicPay: number;
+  hra: number;
+  allowances: number;
+  grossEarnings: number;
+  pfDeduction: number;
+  taxDeduction: number;
+  unpaidLeaveDeduction: number;
+  totalDeductions: number;
+  netPayable: number;
+  paymentStatus: 'pending' | 'processed' | 'transferred';
+  transferDate?: string;
+  transferRef?: string;
+}
+
+// ==========================================
+// CERTIFICATES & ID CARD INTERFACES
+// ==========================================
+export interface CertificateRecord {
+  id: string;
+  certificateNumber: string; // CERT-2026-0812
+  type: 'bonafide' | 'transfer' | 'character' | 'student_id' | 'staff_id';
+  recipientId: string;
+  recipientName: string;
+  issueDate: string;
+  details: Record<string, any>;
+  status: 'issued' | 'revoked';
+}
+
+// ==========================================
+// MULTI-CHANNEL EXTERNAL DISPATCH INTERFACES
+// ==========================================
+export interface DispatchLog {
+  id: string;
+  channel: 'email' | 'sms' | 'whatsapp';
+  recipientName: string;
+  recipientTarget: string; // email address or phone number
+  templateName: string;
+  subjectOrSnippet: string;
+  status: 'delivered' | 'sent' | 'failed';
+  timestamp: string;
+  metadata?: Record<string, any>;
+}
+
+// ==========================================
+// SYLLABUS & TIMETABLE CONFLICT INTERFACES
+// ==========================================
+export interface SyllabusTopic {
+  id: string;
+  subjectCode: string;
+  className: string;
+  unitNumber: number;
+  unitName: string;
+  topicName: string;
+  estimatedHours: number;
+  status: 'not_started' | 'in_progress' | 'completed';
+  teacherNotes?: string;
+  completedDate?: string;
+}
+
+export interface TimetableConflict {
+  id: string;
+  type: 'teacher_double_booked' | 'room_occupied' | 'capacity_exceeded';
+  dayOfWeek: string;
+  periodNumber: number;
+  description: string;
+  involvedEntities: string[];
+  severity: 'error' | 'warning';
+}
+
+// ==========================================
+// CONCESSIONS & FINANCIAL RULES INTERFACES
+// ==========================================
+export interface FeeConcessionRule {
+  id: string;
+  name: string;
+  type: 'sibling_discount' | 'staff_child' | 'merit_scholarship' | 'hardship_waiver';
+  discountType: 'percentage' | 'fixed_amount';
+  discountValue: number;
+  applicableClass?: string;
+  eligibilityCriteria: string;
+  status: 'active' | 'inactive';
+}
+
+export interface LateFeeRule {
+  graceDays: number;
+  feeType: 'flat' | 'per_day';
+  amount: number;
+  isEnabled: boolean;
+}

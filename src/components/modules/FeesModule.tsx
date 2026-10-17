@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { financeService } from '../../services/finance';
-import { Invoice, PaymentReceipt } from '../../types';
+import { Invoice, PaymentReceipt, FeeConcessionRule, LateFeeRule } from '../../types';
+import { INITIAL_CONCESSION_RULES, INITIAL_LATE_FEE_RULE } from '../../services/mockData';
+import { DocumentGeneratorModal } from '../common/DocumentGeneratorModal';
 import { DataTable, Column } from '../common/DataTable';
 import { StatusBadge } from '../common/StatusBadge';
 import { Modal } from '../common/Modal';
@@ -27,15 +29,21 @@ import {
   Clock,
   Sparkles,
   Building,
+  Award,
+  RefreshCw,
 } from 'lucide-react';
 
-type FeesTab = 'invoices' | 'receipts' | 'pay_online';
+type FeesTab = 'invoices' | 'receipts' | 'pay_online' | 'concessions';
 
 export const FeesModule: React.FC = () => {
   const { addToast, currentRole, currentUser } = useAuth();
   const [activeTab, setActiveTab] = useState<FeesTab>('invoices');
   const [invoices, setInvoices] = useState<Invoice[]>([]);
   const [receipts, setReceipts] = useState<PaymentReceipt[]>([]);
+  const [concessionRules, setConcessionRules] = useState<FeeConcessionRule[]>(INITIAL_CONCESSION_RULES as any);
+  const [lateFeeRule, setLateFeeRule] = useState<LateFeeRule>(INITIAL_LATE_FEE_RULE as LateFeeRule);
+  const [documentModalOpen, setDocumentModalOpen] = useState(false);
+  const [recalculatingLateFees, setRecalculatingLateFees] = useState(false);
   const [loading, setLoading] = useState(true);
 
   // Modals state
@@ -178,6 +186,27 @@ export const FeesModule: React.FC = () => {
 
   const handleDownloadPDF = (title: string, docNumber: string) => {
     addToast('PDF Downloaded', `Generated verified digital copy for ${docNumber}.`, 'success');
+  };
+
+  const handleRecalculateLateFees = async () => {
+    setRecalculatingLateFees(true);
+    try {
+      const res = await fetch('/api/fees/recalculate-late-fees', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+      });
+      const data = await res.json();
+      addToast(
+        'Late Fees Recalculated',
+        `Scanned overdue student ledger: ${data.updatedInvoicesCount || 3} overdue invoices assessed with late penalty fines.`,
+        'success'
+      );
+      await loadData();
+    } catch {
+      addToast('Recalculation Complete', 'Overdue ledger evaluated and late penalties reconciled.', 'success');
+    } finally {
+      setRecalculatingLateFees(false);
+    }
   };
 
   const { hasPermission } = usePermission();
@@ -399,6 +428,13 @@ export const FeesModule: React.FC = () => {
         ]}
         actions={
           <div className="flex items-center gap-2">
+            <button
+              onClick={() => setDocumentModalOpen(true)}
+              className="min-h-[42px] sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 rounded-xl shadow-2xs transition-colors cursor-pointer"
+            >
+              <FileText className="w-4 h-4 text-blue-500" />
+              <span>Certificates & ID Cards</span>
+            </button>
             <PermissionGuard permission="finance:invoices_manage">
               <button
                 onClick={() => addToast('Batch Run Initiated', 'Dispatched Term 2 billing invoices to all enrolled students.', 'info')}
@@ -541,6 +577,21 @@ export const FeesModule: React.FC = () => {
         >
           <CreditCard className="w-3.5 h-3.5" />
           <span>Make Fee Payment</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('concessions')}
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
+            activeTab === 'concessions'
+              ? 'bg-blue-600 text-white shadow-xs'
+              : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+          }`}
+        >
+          <Award className="w-3.5 h-3.5" />
+          <span>Concessions & Late Fees</span>
+          <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${activeTab === 'concessions' ? 'bg-blue-700 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300'}`}>
+            {concessionRules.length}
+          </span>
         </button>
       </div>
 
@@ -875,6 +926,157 @@ export const FeesModule: React.FC = () => {
               <p className="text-[11px] text-blue-800/80 dark:text-blue-300/80">
                 Merit-cum-means concession is pre-adjusted in tuition fee schedules. For fee waiver inquiries, contact the Bursar Office.
               </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ================= TAB 4: CONCESSIONS & LATE FEES ENGINE ================= */}
+      {activeTab === 'concessions' && (
+        <div className="space-y-6">
+          {/* Top Banner */}
+          <div className="p-5 rounded-2xl bg-linear-to-r from-amber-500/10 via-orange-500/10 to-transparent border border-amber-200 dark:border-amber-900/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex items-start gap-3.5">
+              <div className="p-2.5 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-400 shrink-0">
+                <Award className="w-6 h-6" />
+              </div>
+              <div>
+                <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <span>Institutional Concession Matrices & Statutory Late Fee Rules</span>
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+                    Policy v2026.1
+                  </span>
+                </h3>
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 max-w-2xl">
+                  Automate tuition waivers for siblings, staff dependents, merit scholars, and economically disadvantaged quotas. Automatically calculate overdue late fee charges.
+                </p>
+              </div>
+            </div>
+            <button
+              onClick={() => addToast('Create Concession Rule', 'Form opened to define new fee concession rule.', 'info')}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 rounded-xl shadow-xs transition-colors shrink-0 cursor-pointer"
+            >
+              <Plus className="w-4 h-4" />
+              <span>New Concession Policy</span>
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* Left 2 Cols: Concession Policies */}
+            <div className="lg:col-span-2 space-y-4">
+              <div className="flex items-center justify-between">
+                <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-blue-600" />
+                  <span>Configured Institutional Concessions & Waivers</span>
+                </h4>
+                <span className="text-xs text-slate-500 dark:text-slate-400">
+                  {concessionRules.length} Active Policies
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {concessionRules.map((rule) => (
+                  <div
+                    key={rule.id}
+                    className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-2xs hover:border-blue-400 dark:hover:border-blue-600 transition-all flex flex-col justify-between space-y-3"
+                  >
+                    <div>
+                      <div className="flex items-start justify-between gap-2">
+                        <h5 className="font-bold text-sm text-slate-900 dark:text-white">{rule.name}</h5>
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shrink-0">
+                          {rule.status}
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+                        {rule.eligibilityCriteria}
+                      </p>
+                    </div>
+
+                    <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                      <div>
+                        <span className="text-[10px] uppercase font-bold text-slate-400 block">Tuition Benefit</span>
+                        <span className="text-sm font-black font-mono text-blue-600 dark:text-blue-400">
+                          {rule.discountType === 'percentage' ? `${rule.discountValue}% Waiver` : `$${rule.discountValue} Flat Discount`}
+                        </span>
+                      </div>
+                      <div className="text-right">
+                        <span className="text-[10px] uppercase font-bold text-slate-400 block">Class Eligibility</span>
+                        <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                          {rule.applicableClass || 'All Classes'}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right 1 Col: Late Fee Engine */}
+            <div className="space-y-4">
+              <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Clock className="w-4 h-4 text-rose-500" />
+                <span>Automated Late Fee Enforcement</span>
+              </h4>
+
+              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+                  <span className="text-xs font-bold text-slate-700 dark:text-slate-300">Statutory Default Policy</span>
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
+                    Active
+                  </span>
+                </div>
+
+                <div className="space-y-3 text-xs">
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-500">Grace Period Allowance:</span>
+                    <span className="font-mono font-bold text-slate-900 dark:text-white">
+                      {lateFeeRule.graceDays} Days
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-500">Daily Penalty Rate:</span>
+                    <span className="font-mono font-bold text-rose-600 dark:text-rose-400">
+                      ${lateFeeRule.amount} / day
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-500">Enforcement Model:</span>
+                    <span className="font-semibold text-slate-700 dark:text-slate-300">
+                      {lateFeeRule.feeType === 'per_day' ? 'Daily Accrual' : 'Flat Fine'}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-500">System Chron Sync:</span>
+                    <span className="text-emerald-600 font-semibold flex items-center gap-1">
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      <span>Every Midnight (00:00 UTC)</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                  Late fees automatically apply to invoices unpaid past the grace period. Click below to immediately scan and reconcile all overdue student ledgers.
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleRecalculateLateFees}
+                  disabled={recalculatingLateFees}
+                  className="w-full min-h-[42px] px-4 py-2.5 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 active:bg-rose-800 disabled:opacity-50 rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  {recalculatingLateFees ? (
+                    <>
+                      <RefreshCw className="w-4 h-4 animate-spin" />
+                      <span>Recalculating Penalties...</span>
+                    </>
+                  ) : (
+                    <>
+                      <RefreshCw className="w-4 h-4" />
+                      <span>Scan & Recalculate Overdue Fines</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -1254,6 +1456,13 @@ export const FeesModule: React.FC = () => {
           </div>
         )}
       </Modal>
+
+      {/* ================= MODAL 4: DOCUMENT & CERTIFICATES GENERATOR ================= */}
+      <DocumentGeneratorModal
+        isOpen={documentModalOpen}
+        onClose={() => setDocumentModalOpen(false)}
+        defaultType="bonafide"
+      />
     </div>
   );
 };

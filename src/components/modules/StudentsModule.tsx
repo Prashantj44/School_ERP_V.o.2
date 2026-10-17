@@ -6,6 +6,8 @@ import { StatusBadge } from '../common/StatusBadge';
 import { Drawer } from '../common/Drawer';
 import { Modal } from '../common/Modal';
 import { PageHeader } from '../common/PageHeader';
+import { BulkImportModal } from '../common/BulkImportModal';
+import { DocumentGeneratorModal } from '../common/DocumentGeneratorModal';
 import { useAuth } from '../../context/AuthContext';
 import { PermissionGuard } from '../common/PermissionGuard';
 import {
@@ -33,6 +35,9 @@ export const StudentsModule: React.FC = () => {
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
   const [showDrawer, setShowDrawer] = useState(false);
   const [showAddModal, setShowAddModal] = useState(false);
+  const [showBulkModal, setShowBulkModal] = useState(false);
+  const [showDocumentModal, setShowDocumentModal] = useState(false);
+  const [docDefaultType, setDocDefaultType] = useState<'bonafide' | 'transfer' | 'character' | 'student_id'>('bonafide');
 
   // New Student Form State
   const [formData, setFormData] = useState({
@@ -214,6 +219,23 @@ export const StudentsModule: React.FC = () => {
           <div className="flex items-center gap-2">
             <PermissionGuard permission="students:create">
               <button
+                onClick={() => setShowBulkModal(true)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 rounded-lg shadow-2xs transition-colors cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5 rotate-180 text-blue-500" />
+                <span>Bulk Import CSV</span>
+              </button>
+              <button
+                onClick={() => {
+                  setDocDefaultType('student_id');
+                  setShowDocumentModal(true);
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 rounded-lg shadow-2xs transition-colors cursor-pointer"
+              >
+                <FileText className="w-3.5 h-3.5 text-emerald-500" />
+                <span>Certificates & ID Cards</span>
+              </button>
+              <button
                 onClick={() => setShowAddModal(true)}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-xs transition-colors cursor-pointer"
               >
@@ -248,6 +270,15 @@ export const StudentsModule: React.FC = () => {
             label: 'View 360° Profile',
             icon: <Eye className="w-3.5 h-3.5" />,
             onClick: handleViewStudent,
+          },
+          {
+            label: 'Issue Certificate / ID Card',
+            icon: <Award className="w-3.5 h-3.5 text-amber-500" />,
+            onClick: (s) => {
+              setSelectedStudent(s);
+              setDocDefaultType('bonafide');
+              setShowDocumentModal(true);
+            },
           },
           {
             label: 'Fee Ledger',
@@ -575,6 +606,24 @@ export const StudentsModule: React.FC = () => {
           </div>
         </form>
       </Modal>
+
+      {/* Bulk CSV Import Modal */}
+      <BulkImportModal
+        isOpen={showBulkModal}
+        onClose={() => setShowBulkModal(false)}
+        target="students"
+        onSuccess={() => {
+          loadData();
+          addToast('Bulk Import Complete', 'Imported new student enrollments successfully.', 'success');
+        }}
+      />
+
+      {/* Certificate & ID Card Generator Modal */}
+      <DocumentGeneratorModal
+        isOpen={showDocumentModal}
+        onClose={() => setShowDocumentModal(false)}
+        defaultType={docDefaultType}
+      />
     </div>
   );
 };

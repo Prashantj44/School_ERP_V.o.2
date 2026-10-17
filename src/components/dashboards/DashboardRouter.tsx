@@ -10,11 +10,14 @@ import { LibrarianDashboard } from './LibrarianDashboard';
 import { TransportDashboard } from './TransportDashboard';
 import { StaffDashboard } from './StaffDashboard';
 
+import { OrgAdminDashboard } from './OrgAdminDashboard';
+
 export const DashboardRouter: React.FC = () => {
   const { currentRole } = useAuth();
 
   switch (currentRole) {
     case 'super_admin':
+      return <OrgAdminDashboard />;
     case 'admin':
       return <AdminDashboard />;
     case 'principal':
